@@ -58,6 +58,15 @@ class MainActivity : ComponentActivity() {
         if (hasAudioAccess) viewModel.scanLibrary()
     }
 
+    override fun onResume() {
+        super.onResume()
+        val accessGranted = hasAudioPermission()
+        if (accessGranted != hasAudioAccess) {
+            hasAudioAccess = accessGranted
+            if (accessGranted) viewModel.scanLibrary()
+        }
+    }
+
     private val notificationLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { }
